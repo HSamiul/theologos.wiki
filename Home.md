@@ -1,4 +1,4 @@
-Welcome to the theologos wiki!
+Welcome to the Theologos wiki!
 
 Theologos is a web app for reading the Bible and viewing other people's commentary on the Bible as well as sharing your own.
 
