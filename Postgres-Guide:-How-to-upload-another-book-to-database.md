@@ -33,10 +33,11 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    * To do this, run the command `python`.
 2. If you’ve put `books.csv` into the `data` directory, you can run the following to create the `Book` and `Chapter` fixtures:
    ```
-   from parser.parser import * Book.createFixtureFromCsv(“data/books.csv”)
+   from parser.parser import *
+   Book.createFixtureFromCsv(“data/books.csv”)
    ```
    * This will write both the `Book` fixture in `bible/fixtures/books.json` and the `Chapter` fixture in `bible/fixtures/chapters.json`.
-   * _**Warning**_: This will overwrite the existing fixtures. If you’ve already uploaded those fixtures to Postgres, you won’t need them so this is fine.
+   * _**Warning**_: This will overwrite the existing fixtures in those files. If you’ve already uploaded those fixtures to Postgres, you won’t need them so this is fine.
 3. You can do the same for the verses if you’ve put `verses.csv` into the data directory and run `Verse.createFixtureFromCsv(“data/verses.csv”)`
    * The parser will write the `Verse` fixture in `bible/fixtures/verses.json`.
    * Whether you parse `verses.csv` or `books.csv` first does not matter. You can also just parse one sheet without parsing the other, as they aren’t dependent on each other. For uploading to Postgres, however, order does matter.
@@ -53,6 +54,6 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    python manage.py loaddata chapters
    python manage.py loaddata verses
    ```
-   * _**Warning**_: If you have a fixture for an existing object (e.g. a book), this will overwrite that object in your database.
+   * _**Warning**_: If you have a fixture for an existing object (e.g. a book), this will overwrite that object in your database. However, if the object does not exist in the database (i.e. it uses a new primary key) this will create a new instance and not affect anything else in the database.
    * Note: While you do not have to run all three of these commands every time, make sure that all of the books that the chapters belong to exist in the Postgres database before uploading the chapters fixture. The same applies to making sure all of the corresponding chapters exist in the database before uploading the verses fixture. If loaded in the wrong order, this will cause an error and the fixture will not get uploaded.
    * How does the `loaddata` command work? Django looks in all of the apps for a `fixtures/` directory and if there’s a JSON, XML, or YAML file with the corresponding name. For example, if we were to rename our fixture `book-data.json` instead of `books.json`, we should run the command `python manage.py loaddata book-data`.
