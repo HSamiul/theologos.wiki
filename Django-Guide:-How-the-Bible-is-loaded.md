@@ -1,0 +1,1 @@
+This flow chart illustrates the steps for how Django enables the fetch and loading of the Bible in the client view (web browser). A longer description of these steps is in the previous section.
