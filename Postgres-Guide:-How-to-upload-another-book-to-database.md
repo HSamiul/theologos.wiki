@@ -11,7 +11,7 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    * There are five columns. The headers for each are: `symbol`, `number`, `full_title`, `testament`, `length`.
    * In this example, there are four books (i.e. Genesis, Exodus, Leviticus, Philippians) but this works for any number of books.
    * `symbol` – This is the abbreviated version of the book title and will be used as the primary key of the Book model. If possible, use common abbreviations like the ones found [here](https://www.logos.com/bible-book-abbreviations).
-   * `number` – This is used to ensure that the books are loaded in the correct order. (E.g. Since there are 39 books in the Old Testament and Philippians is the 11th book of the New Testament, it has number 50.)
+   * `number` – This is the number of the book, which is used to ensure that the books are loaded in the correct order. (E.g. Genesis is the first book so its number is 1. Exodus is 2. Since there are 39 books in the Old Testament and Philippians is the 11th book of the New Testament, it has number 50.) Each book must have a unique number.
    * `full_title` – This is the full human-readable title of the book.
    * `testament` – The only two values here should be “old” or “new” to indicate whether the book is part of the Old or New Testament.
    * `length` – The number of chapters in the book. This field is used by the parser to create the Chapter fixtures as well.
