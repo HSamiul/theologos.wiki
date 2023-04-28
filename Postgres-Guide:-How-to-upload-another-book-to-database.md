@@ -5,7 +5,9 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
 1. Create 2 separate spreadsheets (e.g. in Microsoft Excel, Google Sheets). Title the first one “books” and the second one “verses”.
    * As we will see later, the Chapter fixture will be created using the books data, so a separate “chapters” sheet is not necessary.
 2. Here’s what should be in the “books” sheet and an example:
+
 <img width="552" alt="Sample Bible books CSV sheet" src="https://user-images.githubusercontent.com/47267548/235053975-8b769599-8b50-4ddc-8431-b778509bed93.png">
+
    * There are five columns. The headers for each are: `symbol`, `number`, `full_title`, `testament`, `length`.
    * In this example, there are four books (i.e. Genesis, Exodus, Leviticus, Philippians) but this works for any number of books.
    * `symbol` – This is the abbreviated version of the book title and will be used as the primary key of the Book model. If possible, use common abbreviations like the ones found [here](https://www.logos.com/bible-book-abbreviations).
@@ -14,7 +16,9 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    * `testament` – The only two values here should be “old” or “new” to indicate whether the book is part of the Old or New Testament.
    * `length` – The number of chapters in the book. This field is used by the parser to create the Chapter fixtures as well.
 3. Here’s what should be in the “verses” sheet and an example:
+
 <img width="551" alt="Sample Bible verses CSV sheet" src="https://user-images.githubusercontent.com/47267548/235054192-f44268ee-7117-480d-bc87-b5692fbd295f.png">
+
    * There are four columns. The headers for each are: `book`, `chapter`, `number`, `text`.
    * `book` – This is the book that the verse belongs to. Use the book symbol, since that is the primary key for the Book model. (Note: This means that the book must exist in the database before you can add the verse.)
    * `chapter` – This is the chapter number that the verse belongs to.
@@ -40,7 +44,9 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
 
 # Upload the fixtures to Postgres
 1. Make sure that the Postgres.app server is running.
+
 <img width="263" alt="Postgres.app server running" src="https://user-images.githubusercontent.com/47267548/235054248-ab7575d8-4fe6-4994-9894-baaf34a89ff3.png">
+
 2. In the terminal, run the following commands to upload all of the Book, Chapter, and Verse fixtures to Postgres.
    ```
    python manage.py loaddata books
