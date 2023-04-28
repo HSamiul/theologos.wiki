@@ -1,5 +1,7 @@
 # Table of Contents
 
+[Home](https://github.com/HSamiul/theologos/wiki)
+
 [Project Structure](https://github.com/HSamiul/theologos/wiki/Project-Structure)
 
 Guides
