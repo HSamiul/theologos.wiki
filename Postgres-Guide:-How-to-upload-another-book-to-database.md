@@ -1,6 +1,6 @@
 Uploading another Bible book to Postgres should be fairly quick thanks to a Django feature called fixtures. For more information on fixtures, take a look at this Django guide: [How to provide initial data for models](https://docs.djangoproject.com/en/4.1/howto/initial-data/). The following steps will take you through how to create and upload fixtures for the Book, Chapter, and Verse models found in `bible/models.py`.
 
-### Format the data into a CSV
+# Format the data into a CSV
 As shown in the Django guide, fixtures are in the format of a JSON file. However, since formatting everything into a JSON file can be a hassle, we have provided a parser that takes a CSV and will convert it to the proper JSON format for you. Before we do that – what should the CSV look like?
 1. Create 2 separate spreadsheets (e.g. in Microsoft Excel, Google Sheets). Title the first one “books” and the second one “verses”.
    * As we will see later, the Chapter fixture will be created using the books data, so a separate “chapters” sheet is not necessary.
@@ -22,7 +22,7 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
 4. Export the sheet as a CSV. Move the sheet into the `data` directory in theologos. See an example [here](https://github.com/HSamiul/theologos/tree/5d3869fc981d1804d0a9814e419e5a805a345e88/data).
    * The CSV files can be named anything, but for simplicity we will name them `books.csv` and `verses.csv`.
 
-### Create a JSON fixture using the parser
+# Create a JSON fixture using the parser
 1. While in the `theologos` project directory in your terminal, open the Python shell.
    * To do this, run the command `python`.
 2. If you’ve put `books.csv` into the `data` directory, you can run the following to create the `Book` and `Chapter` fixtures:
@@ -36,7 +36,7 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    * Whether you parse `verses.csv` or `books.csv` first does not matter. You can also just parse one sheet without parsing the other, as they aren’t dependent on each other. For uploading to Postgres, however, order does matter.
 4. You can now exit out of the Python shell. We no longer need the parser or CSV files.
 
-### Upload the fixtures to Postgres
+# Upload the fixtures to Postgres
 1. Make sure that the Postgres.app server is running.
 2. In the terminal, run the following commands to upload all of the Book, Chapter, and Verse fixtures to Postgres.
    ```
