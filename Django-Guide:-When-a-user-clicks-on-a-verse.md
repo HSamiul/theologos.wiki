@@ -1,4 +1,6 @@
-Let’s look at an example of how Django works. What happens when a user clicks on Genesis 1:1? (For this guide, we will refer to [this](https://github.com/HSamiul/theologos/tree/abd06a0ae8a6a3a8b2a55c3bc1c29c97087a96cb) version of theologos from April 27, 2023).
+Let’s look at an example of how Django works. What happens when a user clicks on Genesis 1:1? (For this guide, we will refer to [this](https://github.com/HSamiul/theol
+<img width="1552" alt="Genesis 1:1 Bible index view" src="https://user-images.githubusercontent.com/47267548/235053539-377df486-5aa7-42cc-9f2d-5497d00dacba.png">
+ogos/tree/abd06a0ae8a6a3a8b2a55c3bc1c29c97087a96cb) version of theologos from April 27, 2023).
 
 1. The **user** clicks on the verse. 
 2. The **client** (the user’s web browser) generates a GET HTTP request using a URL. The URL will contain the following path: `/bible/gen-001-001`.
@@ -24,6 +26,7 @@ Let’s look at an example of how Django works. What happens when a user clicks 
       * In `bible/templates/bible/bible_list.html` locate the tag `{% for chapter in book.get_chapters %}`. [This tag](https://docs.djangoproject.com/en/4.2/ref/templates/builtins/#for) tells Django to loop through all of the chapters of the book. (Note: `get_chapters()` is a method defined in the `Book` model. In template tags, we do not include parentheses when calling methods.)
 
 What about if the user wants to make a post on this verse?
+<img width="1552" alt="Filled out post form" src="https://user-images.githubusercontent.com/47267548/235053428-44d6909f-acf9-4c6f-b605-17a32deb3b24.png">
 
 1. On the user interface (UI), the **user** enters a title and text for their post. This UI component is called a form. The user submits the form by clicking the green “Post” button.
    * Where is the form in the code? It is rendered with the tag `{{ postCreationForm|crispy }}` in `commentary/templates/commentary/post_create_form.html`. Recall that we used the `include` tag to include this template in `bible/templates/bible/index.html` with `postCreationForm` from the context.
