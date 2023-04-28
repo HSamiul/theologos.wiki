@@ -37,7 +37,7 @@ As shown in the Django guide, fixtures are in the format of a JSON file. However
    Book.createFixtureFromCsv(“data/books.csv”)
    ```
    * This will write both the `Book` fixture in `bible/fixtures/books.json` and the `Chapter` fixture in `bible/fixtures/chapters.json`.
-   * _**Warning**_: This will overwrite the existing fixtures in those files. If you’ve already uploaded those fixtures to Postgres, you won’t need them so this is fine.
+   * _**Warning**_: This will overwrite the existing fixtures in those files. If you’ve already uploaded those fixtures to Postgres, you won’t need them so this is fine. You may want to complete **3. Upload the fixtures to Postgres** for the existing fixtures before running `createFixtureFromCsv()`.
 3. You can do the same for the verses if you’ve put `verses.csv` into the data directory and run `Verse.createFixtureFromCsv(“data/verses.csv”)`
    * The parser will write the `Verse` fixture in `bible/fixtures/verses.json`.
    * Whether you parse `verses.csv` or `books.csv` first does not matter. You can also just parse one sheet without parsing the other, as they aren’t dependent on each other. For uploading to Postgres, however, order does matter.
