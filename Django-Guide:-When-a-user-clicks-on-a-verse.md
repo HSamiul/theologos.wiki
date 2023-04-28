@@ -1,6 +1,6 @@
-Let’s look at an example of how Django works. What happens when a user clicks on Genesis 1:1? (For this guide, we will refer to [this](https://github.com/HSamiul/theol
+Let’s look at an example of how Django works. What happens when a user clicks on Genesis 1:1? (For this guide, we will refer to [this](https://github.com/HSamiul/theologos/tree/abd06a0ae8a6a3a8b2a55c3bc1c29c97087a96cb) version of theologos from April 27, 2023).
+
 <img width="1552" alt="Genesis 1:1 Bible index view" src="https://user-images.githubusercontent.com/47267548/235053539-377df486-5aa7-42cc-9f2d-5497d00dacba.png">
-ogos/tree/abd06a0ae8a6a3a8b2a55c3bc1c29c97087a96cb) version of theologos from April 27, 2023).
 
 1. The **user** clicks on the verse. 
 2. The **client** (the user’s web browser) generates a GET HTTP request using a URL. The URL will contain the following path: `/bible/gen-001-001`.
